@@ -93,3 +93,39 @@ The linking rule `$(TARGET): $(OBJECTS)` creates the final executable by combini
 ```bash
 nm lib/libmyutils.a          # Shows mystrlen, mystrcpy, etc.
 nm bin/client_static         # Shows mystrlen present in executable
+
+
+## Feature 4: Creating and using Dynamic Library
+
+### Implementation Details
+- Created branch: `dynamic-build`
+- Enhanced Makefile to support both static and dynamic libraries
+- Used `-fPIC` flag for Position Independent Code
+- Built dynamic library with `-shared` flag
+- Configured `LD_LIBRARY_PATH` for runtime linking
+- Created version tag: `v3.0-dynamic`
+
+### Report Questions
+
+#### 1. Position-Independent Code (-fPIC)
+
+**What is -fPIC?**
+Position-Independent Code is code that can execute properly regardless of its absolute address in memory. It uses relative addressing instead of absolute addressing.
+
+**Why required for shared libraries?**
+- **Multiple processes**: Shared libraries are loaded at different addresses in different processes
+- **Address space layout randomization (ASLR)**: Security feature that randomizes memory addresses
+- **Efficient memory usage**: Single library instance can be shared across multiple processes
+- **Relocation avoidance**: No need to modify code segments during loading
+
+**Technical explanation**: -fPIC generates code that uses relative addressing through Global Offset Table (GOT) and Procedure Linkage Table (PLT).
+
+#### 2. File Size Difference Analysis
+
+**Comparison Results:**
+```bash
+$ make compare
+Static executable:  25K bin/client_static
+Dynamic executable: 18K bin/client_dynamic
+Static library:     4.5K lib/libmyutils.a  
+Dynamic library:    12K lib/libmyutils.so
