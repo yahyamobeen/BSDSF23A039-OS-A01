@@ -1,0 +1,39 @@
+.TH MYSTRCPY 3 "March 2024" "Version 3.0" "MyUtils Library"
+.SH NAME
+mystrcpy \- copy a string
+.SH SYNOPSIS
+.nf
+.B #include <mystrfunctions.h>
+.PP
+.BI "int mystrcpy(char *" dest ", const char *" src );
+.fi
+.SH DESCRIPTION
+The
+.B mystrcpy()
+function copies the string pointed to by
+.IR src ,
+including the terminating null byte (\\0), to the buffer pointed to by
+.IR dest .
+.PP
+The strings may not overlap, and the destination string
+.I dest
+must be large enough to receive the copy.
+.SH RETURN VALUE
+The
+.B mystrcpy()
+function returns the number of characters copied (excluding the null terminator).
+.SH EXAMPLE
+.nf
+#include <mystrfunctions.h>
+#include <stdio.h>
+
+int main() {
+    char src[] = "Copy this string";
+    char dest[50];
+    int copied = mystrcpy(dest, src);
+    printf("Copied: %s (%d characters)\\n", dest, copied);
+    return 0;
+}
+.fi
+.SH AUTHOR
+Muhammad Arif Butt <arif.butt@uettaxila.edu.pk>

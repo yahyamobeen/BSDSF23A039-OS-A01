@@ -1,0 +1,42 @@
+.TH MYSTRCAT 3 "March 2024" "Version 3.0" "MyUtils Library"
+.SH NAME
+mystrcat \- concatenate two strings
+.SH SYNOPSIS
+.nf
+.B #include <mystrfunctions.h>
+.PP
+.BI "int mystrcat(char *" dest ", const char *" src );
+.fi
+.SH DESCRIPTION
+The
+.B mystrcat()
+function appends the
+.I src
+string to the
+.I dest
+string, overwriting the terminating null byte (\\0) at the end of
+.IR dest ,
+and then adds a terminating null byte.
+.PP
+The strings may not overlap, and the destination string
+.I dest
+must have enough space for the result.
+.SH RETURN VALUE
+The
+.B mystrcat()
+function returns the total length of the concatenated string.
+.SH EXAMPLE
+.nf
+#include <mystrfunctions.h>
+#include <stdio.h>
+
+int main() {
+    char dest[50] = "Hello";
+    char src[] = " World!";
+    int total_len = mystrcat(dest, src);
+    printf("Result: %s (Length: %d)\\n", dest, total_len);
+    return 0;
+}
+.fi
+.SH AUTHOR
+Muhammad Arif Butt <arif.butt@uettaxila.edu.pk>

@@ -1,0 +1,49 @@
+.TH MYSTRNCPY 3 "March 2024" "Version 3.0" "MyUtils Library"
+.SH NAME
+mystrncpy \- copy a fixed number of characters from a string
+.SH SYNOPSIS
+.nf
+.B #include <mystrfunctions.h>
+.PP
+.BI "int mystrncpy(char *" dest ", const char *" src ", int " n );
+.fi
+.SH DESCRIPTION
+The
+.B mystrncpy()
+function is similar to
+.BR mystrcpy (),
+but it copies at most
+.I n
+bytes of
+.IR src .
+.PP
+If the length of
+.I src
+is less than
+.IR n ,
+.B mystrncpy()
+writes additional null bytes to
+.I dest
+to ensure that a total of
+.I n
+bytes are written.
+.SH RETURN VALUE
+The
+.B mystrncpy()
+function returns the number of characters actually copied.
+.SH EXAMPLE
+.nf
+#include <mystrfunctions.h>
+#include <stdio.h>
+
+int main() {
+    char src[] = "Hello World";
+    char dest[10];
+    mystrncpy(dest, src, 5);
+    dest[5] = '\\0'; // Ensure null termination
+    printf("Result: %s\\n", dest); // Output: Hello
+    return 0;
+}
+.fi
+.SH AUTHOR
+Muhammad Arif Butt <arif.butt@uettaxila.edu.pk>

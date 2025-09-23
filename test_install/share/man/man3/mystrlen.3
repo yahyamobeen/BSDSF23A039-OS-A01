@@ -1,0 +1,41 @@
+.TH MYSTRLEN 3 "March 2024" "Version 3.0" "MyUtils Library"
+.SH NAME
+mystrlen \- calculate the length of a string
+.SH SYNOPSIS
+.nf
+.B #include <mystrfunctions.h>
+.PP
+.BI "int mystrlen(const char *" s );
+.fi
+.SH DESCRIPTION
+The
+.B mystrlen()
+function calculates the length of the string pointed to by
+.IR s ,
+excluding the terminating null byte (\\0).
+.PP
+This function iterates through the string until it finds the null terminator
+and returns the count of characters encountered.
+.SH RETURN VALUE
+The
+.B mystrlen()
+function returns the number of characters in the string pointed to by
+.IR s .
+.SH EXAMPLE
+.nf
+#include <mystrfunctions.h>
+#include <stdio.h>
+
+int main() {
+    char str[] = "Hello, World!";
+    int len = mystrlen(str);
+    printf("Length: %d\\n", len); // Output: Length: 13
+    return 0;
+}
+.fi
+.SH AUTHOR
+Muhammad Arif Butt <arif.butt@uettaxila.edu.pk>
+.SH SEE ALSO
+.BR mystrcpy (3),
+.BR mystrncpy (3),
+.BR mystrcat (3)

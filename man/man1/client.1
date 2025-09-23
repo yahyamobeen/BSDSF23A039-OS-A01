@@ -1,0 +1,52 @@
+.TH CLIENT 1 "March 2024" "Version 3.0" "MyUtils Application"
+.SH NAME
+client \- demonstration program for MyUtils library functions
+.SH SYNOPSIS
+.B client
+[\fI\,OPTION\/\fR]
+.SH DESCRIPTION
+.B client
+is a demonstration program that tests and showcases all functions
+from the MyUtils library, including string manipulation and file
+processing capabilities.
+.PP
+The program runs automated tests for:
+.TP
+.B String Functions
+- mystrlen, mystrcpy, mystrncpy, mystrcat
+.TP
+.B File Functions
+- wordCount, mygrep
+.SH OPTIONS
+.TP
+.B \-\-help
+display this help and exit
+.TP
+.B \-\-version
+output version information and exit
+.SH EXAMPLES
+.TP
+Run the demonstration program:
+.B client
+.TP
+Run with static linking:
+.B client_static
+.TP
+Run with dynamic linking:
+.B client_dynamic
+.SH FILES
+.TP
+.I /usr/local/bin/client
+The installed executable
+.TP
+.I /usr/local/lib/libmyutils.so
+The dynamic library (if using dynamic linking)
+.SH AUTHOR
+Muhammad Arif Butt <arif.butt@uettaxila.edu.pk>
+.SH SEE ALSO
+.BR mystrlen (3),
+.BR mystrcpy (3),
+.BR mystrncpy (3),
+.BR mystrcat (3),
+.BR wordCount (3),
+.BR mygrep (3)

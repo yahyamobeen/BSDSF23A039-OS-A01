@@ -1,0 +1,45 @@
+.TH MYGREP 3 "March 2024" "Version 3.0" "MyUtils Library"
+.SH NAME
+mygrep \- search for lines containing a specific string in a file
+.SH SYNOPSIS
+.nf
+.B #include <myfilefunctions.h>
+.PP
+.BI "int mygrep(FILE *" fp ", const char *" search_str ", char ***" matches );
+.fi
+.SH DESCRIPTION
+The
+.B mygrep()
+function searches through the file stream
+.I fp
+for lines containing the string
+.IR search_str .
+.PP
+It returns an array of matching lines that must be freed by the caller.
+The function handles memory allocation and resizing automatically.
+.SH RETURN VALUE
+Returns the number of matches found, or -1 on error.
+.SH EXAMPLE
+.nf
+#include <myfilefunctions.h>
+#include <stdio.h>
+#include <stdlib.h>
+
+int main() {
+    FILE *file = fopen("data.txt", "r");
+    char **matches;
+    int count = mygrep(file, "search term", &matches);
+    
+    if (count > 0) {
+        for (int i = 0; i < count; i++) {
+            printf("Match %d: %s\\n", i+1, matches[i]);
+            free(matches[i]);
+        }
+        free(matches);
+    }
+    fclose(file);
+    return 0;
+}
+.fi
+.SH AUTHOR
+Muhammad Arif Butt <arif.butt@uettaxila.edu.pk>

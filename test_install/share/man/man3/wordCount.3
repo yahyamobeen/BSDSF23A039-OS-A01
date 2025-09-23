@@ -1,0 +1,39 @@
+.TH WORDCOUNT 3 "March 2024" "Version 3.0" "MyUtils Library"
+.SH NAME
+wordCount \- count lines, words, and characters in a file
+.SH SYNOPSIS
+.nf
+.B #include <myfilefunctions.h>
+.PP
+.BI "int wordCount(FILE *" file ", int *" lines ", int *" words ", int *" chars );
+.fi
+.SH DESCRIPTION
+The
+.B wordCount()
+function analyzes the file stream pointed to by
+.I file
+and counts the number of lines, words, and characters.
+.PP
+The function resets the file pointer to the beginning before counting
+and restores it to the beginning after completion.
+.SH RETURN VALUE
+Returns 0 on success, -1 on failure (e.g., if file is NULL).
+.SH EXAMPLE
+.nf
+#include <myfilefunctions.h>
+#include <stdio.h>
+
+int main() {
+    FILE *file = fopen("example.txt", "r");
+    int lines, words, chars;
+    
+    if (wordCount(file, &lines, &words, &chars) == 0) {
+        printf("Lines: %d, Words: %d, Characters: %d\\n", 
+               lines, words, chars);
+    }
+    fclose(file);
+    return 0;
+}
+.fi
+.SH AUTHOR
+Muhammad Arif Butt <arif.butt@uettaxila.edu.pk>

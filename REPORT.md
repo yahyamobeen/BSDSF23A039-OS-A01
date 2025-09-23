@@ -1,7 +1,7 @@
 # Operating Systems Assignment 1 Report
 ## Feature 1: Project Scaffolding and Version Control
-- Created on: Mon Sep 22 05:41:10 PM EDT 2025
-- Roll Number: YOUR_ROLL_NUMBER
+- Created on: Sun Sep 21 05:41:10 PM EDT 2025
+- Roll Number: BSDSF23A039
 
 ## Feature 2: Multi-file Project using Make Utility
 
@@ -93,3 +93,50 @@ The linking rule `$(TARGET): $(OBJECTS)` creates the final executable by combini
 ```bash
 nm lib/libmyutils.a          # Shows mystrlen, mystrcpy, etc.
 nm bin/client_static         # Shows mystrlen present in executable
+
+
+## Feature 5: Creating and Accessing Man Pages
+
+### Implementation Details
+- Created branch: `manpages`
+- Developed comprehensive man pages using groff formatting
+- Added install/uninstall targets to Makefile
+- Implemented man page preview and testing capabilities
+- Created version tag: `v4.0-final`
+
+### Man Page Structure
+Created man pages for all library functions:
+- `man/man1/client.1` - Main application documentation
+- `man/man3/mystrlen.3` - String length function
+- `man/man3/mystrcpy.3` - String copy function  
+- `man/man3/mystrncpy.3` - Bounded string copy
+- `man/man3/mystrcat.3` - String concatenation
+- `man/man3/wordCount.3` - File analysis function
+- `man/man3/mygrep.3` - File search function
+
+### Installation Features
+**Makefile Targets:**
+- `make install` - System-wide installation (requires sudo)
+- `make install-local` - Local testing installation
+- `make uninstall` - Clean removal of installed files
+- `make man-preview` - Preview man pages before installation
+
+**Installation Locations:**
+- Executable: `/usr/local/bin/client`
+- Libraries: `/usr/local/lib/`
+- Man pages: `/usr/local/share/man/`
+
+### Groff Formatting Usage
+Man pages use standard groff macros:
+- `.TH` - Title header with section number
+- `.SH` - Section headers (NAME, SYNOPSIS, DESCRIPTION)
+- `.B` - Bold text for commands and functions
+- `.I` - Italic for parameters and filenames
+- `.PP` - Paragraph breaks
+
+### Verification Results
+✅ Man pages properly formatted and viewable  
+✅ Installation places files in correct locations  
+✅ Executable runs from any directory after installation  
+✅ Man pages accessible via standard man command  
+✅ Uninstall target cleans up all installed files
