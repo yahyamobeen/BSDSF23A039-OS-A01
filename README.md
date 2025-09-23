@@ -148,7 +148,7 @@ Each release includes binaries and libraries as downloadable assets.
 
 👨‍💻 *Student:* `Yahya Mobeen`
 📌 *Roll Number:* `BSDSF23A039`
-📧 *Email:* `yahyamobeen5@gmail.com`
+📧 *Email:* `yahyamobeen6@gmail.com`
 
 Instructor: **Dr. Muhammad Arif Butt**
 Course: **Operating Systems**
