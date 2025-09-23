@@ -45,3 +45,51 @@ The linking rule `$(TARGET): $(OBJECTS)` creates the final executable by combini
 - No compilation required for end-users
 - Ensures consistent builds
 - Facilitates distribution
+
+## Feature 3: Creating and using Static Library
+
+### Implementation Details
+- Created branch: `static-build`
+- Reorganized code into `libsrc/` for library components
+- Built static library using `ar` and `ranlib`
+- Modified Makefile for static linking
+- Created version tag: `v2.0-static`
+
+### Report Questions
+
+#### 1. Makefile Comparison: Part 2 vs Part 3
+
+**Key Differences:**
+
+| Aspect | Part 2 (Multi-file) | Part 3 (Static Library) |
+|--------|---------------------|------------------------|
+| **Linking** | Direct object linking | Library archive linking |
+| **Targets** | Single executable | Library + executable |
+| **Commands** | `gcc objects -o exe` | `ar rcs library.a` + `gcc -L. -lmyutils` |
+| **Structure** | Flat compilation | Separate library build |
+
+**Specific Changes:**
+- Added `LIBRARY` variable for `.a` file
+- Introduced `AR` and `RANLIB` commands
+- Separate rules for library objects vs main objects
+- Used `-Llib -lmyutils` for linking
+
+#### 2. ar and ranlib Commands
+
+**`ar` (Archiver) Purpose:**
+- Creates static library archives (`.a` files)
+- Bundles multiple object files into single library
+- Basic command: `ar rcs libname.a object1.o object2.o`
+
+**Why `ranlib` is used:**
+- Generates index of symbols in the archive
+- Faster linking by providing symbol location map
+- Modern `ar` with `s` flag often makes `ranlib` redundant
+- Best practice: use both for compatibility
+
+#### 3. Symbol Analysis with nm
+
+**Findings:**
+```bash
+nm lib/libmyutils.a          # Shows mystrlen, mystrcpy, etc.
+nm bin/client_static         # Shows mystrlen present in executable
